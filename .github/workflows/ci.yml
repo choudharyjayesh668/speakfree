@@ -1,0 +1,18 @@
+name: macOS checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: scripts/test.sh
+      - run: node --test distribution/test/*.test.mjs
+      - run: scripts/build-app.sh
+      - run: codesign --verify --deep --strict build/SpeakFree.app
+      - run: test ! -e build/SpeakFree.app/Contents/Helpers
+      - run: build/SpeakFree.app/Contents/MacOS/SpeakFree --doctor

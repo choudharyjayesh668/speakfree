@@ -1,0 +1,24 @@
+{
+  "name": "speakfree",
+  "version": "0.2.0",
+  "description": "Native macOS voice dictation with Google Gemini",
+  "license": "MIT",
+  "type": "module",
+  "os": ["darwin"],
+  "cpu": ["arm64", "x64"],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "speakfree": "bin/speakfree"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "installer.mjs",
+    "artifacts.json"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

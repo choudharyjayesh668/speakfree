@@ -1,0 +1,24 @@
+#!/bin/sh
+
+script=$0
+while [ -L "$script" ]; do
+  target=$(readlink "$script") || exit 1
+  case $target in
+    /*) script=$target ;;
+    *) script=$(dirname "$script")/$target ;;
+  esac
+done
+entry=$(dirname "$script")/speakfree.mjs
+
+if command -v node >/dev/null 2>&1; then
+  exec node "$entry" "$@"
+fi
+if command -v bun >/dev/null 2>&1; then
+  if bun --help 2>/dev/null | grep -q -- '--no-env-file'; then
+    exec bun --no-env-file --config=/dev/null "$entry" "$@"
+  fi
+  exec bun "$entry" "$@"
+fi
+
+echo 'SpeakFree requires Node.js or Bun to run the installer.' >&2
+exit 1
